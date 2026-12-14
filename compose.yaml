@@ -1,0 +1,22 @@
+services:
+  mongo:
+    image: mongo:8
+    restart: unless-stopped
+    volumes: [mongo:/data/db]
+  api:
+    build: ./server
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      MONGO_URL: mongodb://mongo:27017/helpdesk
+      UPLOAD_DIR: /app/uploads
+    volumes: [uploads:/app/uploads]
+    depends_on: [mongo]
+  web:
+    build: ./client
+    restart: unless-stopped
+    ports: ['127.0.0.1:3001:80']
+    depends_on: [api]
+volumes:
+  mongo:
+  uploads:

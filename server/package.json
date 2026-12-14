@@ -1,0 +1,1 @@
+{"type":"module","scripts":{"start":"node index.js"},"dependencies":{"express":"^4.21.2","mongoose":"^8.9.0","bcryptjs":"^2.4.3","jsonwebtoken":"^9.0.2","multer":"^2.0.2","nodemailer":"^7.0.0","node-cron":"^3.0.3","helmet":"^8.0.0","express-rate-limit":"^7.5.0"}}
